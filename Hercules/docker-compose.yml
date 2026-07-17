@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16
+    container_name: fitness_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: fitness_admin
+      POSTGRES_PASSWORD: fitness_pass
+      POSTGRES_DB: fitness_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - fitness_pgdata:/var/lib/postgresql/data
+      - ./schema_fitness_app.sql:/docker-entrypoint-initdb.d/01_schema.sql
+
+volumes:
+  fitness_pgdata:
